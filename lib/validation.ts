@@ -12,7 +12,14 @@ export interface LeadFormData {
 const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 
 export function normalizePhone(rawPhone: string): string {
-  return rawPhone.replace(/[\s-]/g, "").replace(/^(\+?91)/, "");
+  const digits = rawPhone.replace(/[\s-]/g, "").replace(/^\+/, "");
+  // Only strip a "91" country code prefix when it's actually prefixed onto a
+  // 10-digit number (12 digits total) — a bare 10-digit number that happens
+  // to start with 91 (e.g. 9123456780) must be left untouched.
+  if (digits.length === 12 && digits.startsWith("91")) {
+    return digits.slice(2);
+  }
+  return digits;
 }
 
 export function isValidIndianPhone(rawPhone: string): boolean {

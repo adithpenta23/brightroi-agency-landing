@@ -72,6 +72,12 @@ export async function POST(request: NextRequest) {
 
   if (webhookResult.status === "rejected") {
     console.error("[api/lead] Webhook forwarding failed:", webhookResult.reason);
+  } else if (webhookResult.value && !webhookResult.value.ok) {
+    const body = await webhookResult.value.text().catch(() => "");
+    console.error(
+      `[api/lead] Webhook responded with ${webhookResult.value.status}:`,
+      body
+    );
   }
   if (conversionsApiResult.status === "rejected") {
     console.error("[api/lead] Conversions API call failed:", conversionsApiResult.reason);
