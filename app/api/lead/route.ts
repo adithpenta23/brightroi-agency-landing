@@ -66,7 +66,10 @@ export async function POST(request: NextRequest) {
     }),
   ]);
 
-  if (!webhookUrl && process.env.NODE_ENV !== "production") {
+  if (!webhookUrl) {
+    // Always log this server-side (never client-visible) — silencing it in
+    // production makes a missing env var indistinguishable from a working
+    // webhook, since the client always gets { ok: true } either way.
     console.warn("[api/lead] WEBHOOK_URL not set — skipped forwarding to Make.com.");
   }
 
