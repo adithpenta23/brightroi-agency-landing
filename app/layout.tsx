@@ -17,6 +17,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: siteConfig.seo.title,
   description: siteConfig.seo.description,
+  other: {
+    "facebook-domain-verification": "e7yi0fv8rfyk9tkrecnnyjo26rzcnf",
+  },
 };
 
 export default function RootLayout({
